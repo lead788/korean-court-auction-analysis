@@ -190,10 +190,10 @@ console.log(result);
 | 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
 | `data.match_type` | string | exact 정확 일치, partial 일부 일치, none 후보 없음 | exact = exact match, partial = partial match, none = no candidates |
-| `data.match_reason` | string | 최고 후보의 일치 근거입니다. lot_exact, lot_partial, road_exact, road_match, lotno, tokens 중 하나 | - |
-| `data.guidance` | string | 부분 일치·후보 없음일 때 다음에 확인할 내용 | - |
+| `data.match_reason` | string | 최고 후보의 일치 근거입니다. lot_exact, lot_partial, road_exact, road_match, lotno, tokens 중 하나 | Why the top candidate matched: one of lot_exact, lot_partial, road_exact, road_match, lotno, tokens |
+| `data.guidance` | string | 부분 일치·후보 없음일 때 다음에 확인할 내용 | What to check next when the match is partial or there is no candidate |
 | `data.total` | integer | 일치 점수가 있는 후보 전체 수 | Total number of candidates that have a match score |
-| `data.matches[]` | array | match_score·match_reason과 물건 요약. 물건 필드는 법원 경매 목록 검색과 같습니다 | - |
+| `data.matches[]` | array | match_score·match_reason과 물건 요약. 물건 필드는 법원 경매 목록 검색과 같습니다 | match_score, match_reason and an item summary. Item fields are the same as in court auction search |
 | `data.synced_at` | string | 색인을 마지막으로 갱신한 시각 | When the index was last refreshed |
 | `api.success` | boolean | 요청이 처리됐는지 나타냅니다. | Indicates whether the request was processed. |
 | `api.cost` | integer | 이번 요청에 차감된 포인트입니다. 오류면 0입니다. | Points deducted for this request. 0 on error. |
@@ -298,8 +298,8 @@ console.log(result);
 | --- | --- | --- | --- |
 | `data.item` | object | 감정가·최저가·유찰 횟수·매각기일 등 물건 요약 | Item summary: appraised value, minimum bid, failed-bid count, sale date, etc. |
 | `data.estimate` | object | low·mid·high 예상 낙찰가(원). 최저매각가격 아래로 내려가지 않게 보정 | low, mid and high estimated winning bids (KRW), adjusted so they never fall below the minimum sale price |
-| `data.estimate.method` | string | minimum(최저가 × 최저가 대비 낙찰가율) / appraised(감정가 × 감정가 대비 낙찰가율) | - |
-| `data.basis` | object | 표본 수·낙찰률·낙찰가율 사분위(bid_ratio 감정가 대비, minimum_ratio 최저가 대비)·신뢰도 | - |
+| `data.estimate.method` | string | minimum(최저가 × 최저가 대비 낙찰가율) / appraised(감정가 × 감정가 대비 낙찰가율) | minimum (minimum price x bid ratio to minimum price) / appraised (appraised value x bid ratio to appraised value) |
+| `data.basis` | object | 표본 수·낙찰률·낙찰가율 사분위(bid_ratio 감정가 대비, minimum_ratio 최저가 대비)·신뢰도 | Sample count, sale rate, bid ratio quartiles (bid_ratio against the appraised value, minimum_ratio against the minimum price) and confidence |
 | `data.comparables[]` | array | 최근 매각 표본 5건(주소 제외) | Five recent sale samples (addresses excluded) |
 | `data.confidence` | string | high(100건 이상), medium(30건 이상), low | high (100+ samples), medium (30+ samples), low |
 | `api.success` | boolean | 요청이 처리됐는지 나타냅니다. | Indicates whether the request was processed. |
